@@ -13,3 +13,5 @@ venv/
 .vscode/
 
 prueba.py
+
+exports/
