@@ -12,3 +12,7 @@ class RepositoryError(AppError):
 
 class AnalysisError(AppError):
     pass
+
+
+class ExportError(AppError):
+    pass
