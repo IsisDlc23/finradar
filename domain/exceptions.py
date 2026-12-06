@@ -2,7 +2,7 @@ class AppError(Exception):
     pass
 
 
-class DataLoaderError(AppError):
+class DataLoadError(AppError):
     pass
 
 
@@ -11,4 +11,8 @@ class RepositoryError(AppError):
 
 
 class AnalysisError(AppError):
+    pass
+
+
+class ExportError(AppError):
     pass
