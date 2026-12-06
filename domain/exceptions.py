@@ -2,7 +2,7 @@ class AppError(Exception):
     pass
 
 
-class DataLoaderError(AppError):
+class DataLoadError(AppError):
     pass
 
 
