@@ -1,5 +1,5 @@
 import logging
-from typing import Dict, List
+from typing import Dict, List, Optional
 from pymongo.errors import PyMongoError
 
 from domain.exceptions import RepositoryError
@@ -31,15 +31,19 @@ class MongoTransactionRepository(ITransactionRepository):
             logger.exception("Error en save_batch al insertar lote en MongoDB")
             raise RepositoryError("Error al guardar transacciones en lote") from error
 
-    def find_by_filter(self, filters: dict, limit: int = 1_000) -> List[Transaction]:
+    def find_by_filter(
+        self, filters: Optional[dict] = None, limit: Optional[int] = None
+    ) -> List[Transaction]:
         try:
-            cursor = self._collection.find(filters, {"_id": 0}).limit(limit)
+            cursor = self._collection.find(filters or {}, {"_id": 0})
+            if limit is not None:
+                cursor = cursor.limit(limit)
             return [Transaction.from_document(doc) for doc in cursor]
         except PyMongoError as error:
             logger.exception("Error en find_by_filter: %s", filters)
             raise RepositoryError("Error al consultar transacciones") from error
 
-    def count(self, filters: dict = None) -> int:
+    def count(self, filters: Optional[dict] = None) -> int:
         try:
             return self._collection.count_documents(filters or {})
         except PyMongoError as error:

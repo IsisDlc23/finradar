@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from typing import Dict, List
+from typing import Dict, List, Optional
 from domain.transaction import Transaction
 
 
@@ -12,12 +12,14 @@ class ITransactionRepository(ABC):
         pass
 
     @abstractmethod
-    def find_by_filter(self, filters: dict, limit: int = 1_000) -> List[Transaction]:
-        """Consulta transacciones aplicando criterios de filtrado."""
+    def find_by_filter(
+        self, filters: Optional[dict] = None, limit: Optional[int] = None
+    ) -> List[Transaction]:
+        """Obtiene todos los registros (si filters y limit son None) o un subconjunto."""
         pass
 
     @abstractmethod
-    def count(self, filters: dict = None) -> int:
+    def count(self, filters: Optional[dict] = None) -> int:
         """Cuenta el total de transacciones que cumplen el filtro."""
         pass
 
