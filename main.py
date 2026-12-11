@@ -3,12 +3,13 @@ import sys
 
 from domain.exceptions import AppError
 from utils.csv_data_loader import CsvDataLoader
+from utils.logging_config import setup_logging
 
 logger = logging.getLogger(__name__)
 
 
 def main() -> None:
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(name)s | %(message)s")
+    setup_logging()
     file_path = sys.argv[1] if len(sys.argv) > 1 else None
     try:
         loader = CsvDataLoader(file_path)
