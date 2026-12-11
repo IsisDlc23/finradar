@@ -7,6 +7,11 @@ class ITransactionRepository(ABC):
     """Interfaz abstracta para repositorios de transacciones."""
 
     @abstractmethod
+    def save_batch(self, transactions: List[Transaction], batch_size: int = 50_000) -> int:
+        """Inserta una lista de transacciones en lotes dentro de MongoDB."""
+        pass
+
+    @abstractmethod
     def find_by_filter(self, filters: dict, limit: int = 1_000) -> List[Transaction]:
         """Consulta transacciones aplicando criterios de filtrado."""
         pass
