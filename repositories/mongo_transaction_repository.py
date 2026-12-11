@@ -4,11 +4,11 @@ from pymongo.errors import PyMongoError
  
 from domain.exceptions import RepositoryError
 from domain.transaction import Transaction
- 
+from domain.transaction_repository import ITransactionRepository
 logger = logging.getLogger(__name__)
  
  
-class MongoTransactionRepository:
+class MongoTransactionRepository(ITransactionRepository):
  
     def __init__(self, database) -> None:
         self._collection = database["transactions"]
