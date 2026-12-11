@@ -5,6 +5,7 @@ from analysis.analisis_temporal import AnalisisTemporal
 from analysis.fraud_detection_strategy import FraudDetectionStrategy
 from analysis.monthly_trend_strategy import MonthlyTrendStrategy
 from analysis.rfm_segmentation_strategy import RFMSegmentationStrategy
+from analysis.rejection_rate_strategy import RejectionRateStrategy
 from domain.exceptions import AnalysisError
 
 
@@ -15,6 +16,7 @@ class AnalysisStrategyFactory:
         "rfm": RFMSegmentationStrategy,
         "trend": MonthlyTrendStrategy,
         "temporal": AnalisisTemporal,
+        "rates": RejectionRateStrategy,
     }
 
     @classmethod
