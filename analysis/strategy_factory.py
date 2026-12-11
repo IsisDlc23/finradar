@@ -1,6 +1,7 @@
 from typing import Dict, List, Type
 
 from analysis.analysis_strategy import AnalysisStrategy
+from analysis.analisis_temporal import AnalisisTemporal
 from analysis.fraud_detection_strategy import FraudDetectionStrategy
 from analysis.monthly_trend_strategy import MonthlyTrendStrategy
 from analysis.rfm_segmentation_strategy import RFMSegmentationStrategy
@@ -13,6 +14,7 @@ class AnalysisStrategyFactory:
         "fraud": FraudDetectionStrategy,
         "rfm": RFMSegmentationStrategy,
         "trend": MonthlyTrendStrategy,
+        "temporal": AnalisisTemporal,
     }
 
     @classmethod
